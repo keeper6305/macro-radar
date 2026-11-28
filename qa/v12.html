@@ -1156,8 +1156,8 @@ async function run(){
 
     /* v16 · 요일 모델 고정 검사 — 실제 스케줄(미국 월~토 07:00 · 국내 평일 16:00)과 대조.
        달력 요일만 쓰므로 브라우저 시간대와 무관하게 같은 결과다. */
-    var nb=win.nextBriefAt;
-    need(typeof nb==='function','nextBriefAt 노출 없음');
+    need(!!(win.__mrQA&&typeof win.__mrQA.nextBriefAt==='function'),'__mrQA.nextBriefAt 노출 없음(?qa=1 점검 훅)');
+    var nb=win.__mrQA.nextBriefAt;
     var D=win.Date;
     function ymd(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
     var bcases=[

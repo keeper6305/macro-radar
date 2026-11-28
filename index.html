@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="투자 레이더">
-<link rel="manifest" href="./manifest.json?v=16.0">
+<link rel="manifest" href="./manifest.json?v=17.0">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="icon" href="./favicon-32.png" sizes="32x32">
@@ -4919,9 +4919,15 @@ document.addEventListener('DOMContentLoaded',function(){
     if(document.visibilityState==='visible') refreshData();
   });
 
+  /* 점검 전용: ?qa=1 일 때 하네스가 '다음 정기 브리핑' 요일 모델을 직접 불러 검증한다.
+     (일반 사용 경로에는 노출하지 않는다 — 요일 계산은 화면과 같은 함수를 쓴다) */
+  if(QA){
+    window.__mrQA = { nextBriefAt: nextBriefAt, prevBriefAt: prevBriefAt, briefWhen: briefWhen };
+  }
+
   if(!QA&&'serviceWorker' in navigator){
     window.addEventListener('load',function(){
-      navigator.serviceWorker.register('./sw.js?v=16.0').then(function(reg){
+      navigator.serviceWorker.register('./sw.js?v=17.0').then(function(reg){
         document.addEventListener('visibilitychange',function(){
           if(document.visibilityState==='visible'){ reg.update().catch(function(){}); }
         });
