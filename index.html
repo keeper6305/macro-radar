@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="투자 레이더">
-<link rel="manifest" href="./manifest.json?v=15.0">
+<link rel="manifest" href="./manifest.json?v=16.0">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="icon" href="./favicon-32.png" sizes="32x32">
@@ -2898,7 +2898,10 @@ function viewOverview(){
 }
 
 /* ---------- v9: 다음 정기 브리핑 안내 ---------- */
-/* 국내 마감은 평일 16:00, 미국 마감은 화~토 07:00(KST)에 자동 반영된다. */
+/* 국내 마감은 평일 16:00, 미국 브리핑은 월~토 07:00(KST)에 자동 반영된다.
+   v16: 실제 스케줄(🌎 미국 증시 마감 브리핑 = mon~sat 07:00)과 맞춘다. 월요일 런은
+   주말 휴장이라 금요일 마감 정리 + 이번 주 일정(FOMC·고용보고서) 성격이다 — 있어도
+   없어도 되는 런이 아니라 정기 런이므로 '다음 브리핑'에 월요일이 나와야 맞다. */
 function nextBriefAt(kind, now){
   now=now||new Date();
   var i, d, w;
@@ -2912,7 +2915,7 @@ function nextBriefAt(kind, now){
     for(i=0;i<8;i++){
       d=new Date(now.getTime()); d.setDate(d.getDate()+i); d.setHours(7,0,0,0);
       w=d.getDay();
-      if(w>=2&&w<=6&&d.getTime()>now.getTime()) return d;
+      if(w>=1&&w<=6&&d.getTime()>now.getTime()) return d;
     }
   }
   return null;
@@ -2941,7 +2944,7 @@ function prevBriefAt(kind, now){
     d=new Date(now.getTime()); d.setDate(d.getDate()-i); d.setHours(hh,0,0,0);
     w=d.getDay();
     if(kind==='kr'){ if(!(w>=1&&w<=5)) continue; }
-    else { if(!(w>=2&&w<=6)) continue; }
+    else { if(!(w>=1&&w<=6)) continue; }
     if(d.getTime()<=now.getTime()) return d;
   }
   return null;
@@ -2989,7 +2992,7 @@ function briefNextHTML(){
       '<span class="bd">'+esc(briefIn(nk))+'</span></div>'+
     '<div class="bnl" data-bnext="us"><b>미국</b><span class="bt">'+esc(briefWhen(nu))+'</span>'+
       '<span class="bd">'+esc(briefIn(nu))+'</span></div>'+
-    '<div class="bnh">평일 16:00 국내 마감 · 화~토 07:00 미국 마감이 자동 반영됩니다</div></div>';
+    '<div class="bnh">평일 16:00 국내 마감 · 월~토 07:00 미국 브리핑이 자동 반영됩니다</div></div>';
 }
 function tickBrief(){
   var rows=document.querySelectorAll('[data-bnext]');
@@ -4918,7 +4921,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
   if(!QA&&'serviceWorker' in navigator){
     window.addEventListener('load',function(){
-      navigator.serviceWorker.register('./sw.js?v=15.0').then(function(reg){
+      navigator.serviceWorker.register('./sw.js?v=16.0').then(function(reg){
         document.addEventListener('visibilitychange',function(){
           if(document.visibilityState==='visible'){ reg.update().catch(function(){}); }
         });

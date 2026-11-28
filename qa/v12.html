@@ -1144,14 +1144,39 @@ async function run(){
     need(reT.test(usT),'미국 시각 형식: '+usT);
     var krW=krT.match(reT)[1], usW=usT.match(reT)[1];
     need('월화수목금'.indexOf(krW)>=0,'국내 브리핑 요일이 평일이 아님: '+krW);
-    need('화수목금토'.indexOf(usW)>=0,'미국 브리핑 요일이 화~토가 아님: '+usW);
+    need('월화수목금토'.indexOf(usW)>=0,'미국 브리핑 요일이 월~토가 아님: '+usW);
     need(krT.slice(-5)==='16:00','국내 시각 16:00 아님: '+krT);
     need(usT.slice(-5)==='07:00','미국 시각 07:00 아님: '+usT);
     var krIn=txt(brows[0].querySelector('.bd')), usIn=txt(brows[1].querySelector('.bd'));
     need(/(분|시간|일)/.test(krIn),'국내 남은 시간 없음: '+krIn);
     need(/(분|시간|일)/.test(usIn),'미국 남은 시간 없음: '+usIn);
     need(!X.overflow('#main .bnext').length,'다음 안내 넘침');
+    need(txt(bn).indexOf('월~토 07:00')>=0,'안내문이 월~토 07:00 이 아님: '+txt(bn));
     rec('pass','v9 다음 정기 브리핑 · 국내 '+krT+' ('+krIn+') · 미국 '+usT+' ('+usIn+')');
+
+    /* v16 · 요일 모델 고정 검사 — 실제 스케줄(미국 월~토 07:00 · 국내 평일 16:00)과 대조.
+       달력 요일만 쓰므로 브라우저 시간대와 무관하게 같은 결과다. */
+    var nb=win.nextBriefAt;
+    need(typeof nb==='function','nextBriefAt 노출 없음');
+    var D=win.Date;
+    function ymd(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+    var bcases=[
+      ['금 11/27 08:00','us',new D(2026,10,27,8,0),'2026-11-28 07:00'],
+      ['토 11/28 08:00','us',new D(2026,10,28,8,0),'2026-11-30 07:00'],
+      ['일 11/29 00:10','us',new D(2026,10,29,0,10),'2026-11-30 07:00'],
+      ['월 11/30 06:30','us',new D(2026,10,30,6,30),'2026-11-30 07:00'],
+      ['월 11/30 07:30','us',new D(2026,10,30,7,30),'2026-12-01 07:00'],
+      ['금 11/27 07:30','kr',new D(2026,10,27,7,30),'2026-11-27 16:00'],
+      ['금 11/27 16:30','kr',new D(2026,10,27,16,30),'2026-11-30 16:00'],
+      ['일 11/29 12:00','kr',new D(2026,10,29,12,0),'2026-11-30 16:00']
+    ];
+    var badCase='';
+    bcases.forEach(function(c){
+      var got=ymd(nb(c[1],c[2]));
+      if(got!==c[3]) badCase+=(badCase?' · ':'')+c[0]+'→'+got+'(기대 '+c[3]+')';
+    });
+    need(!badCase,'다음 브리핑 요일 모델 불일치 — '+badCase);
+    rec('pass','v16 요일 모델 · 미국 월~토 07:00 · 국내 평일 16:00 ('+bcases.length+'케이스)');
   }catch(e){ rec('fail','v9 다음 정기 브리핑',e.message); }
 
 
