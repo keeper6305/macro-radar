@@ -1154,7 +1154,7 @@ async function run(){
     need(txt(bn).indexOf('월~토 07:00')>=0,'안내문이 월~토 07:00 이 아님: '+txt(bn));
     rec('pass','v9 다음 정기 브리핑 · 국내 '+krT+' ('+krIn+') · 미국 '+usT+' ('+usIn+')');
 
-    /* v16 · 요일 모델 고정 검사 — 실제 스케줄(미국 월~토 07:00 · 국내 평일 16:00)과 대조.
+    /* v17 · 요일 모델 고정 검사 — 실제 스케줄(미국 월~토 07:00 · 국내 평일 16:00)과 대조.
        달력 요일만 쓰므로 브라우저 시간대와 무관하게 같은 결과다. */
     need(!!(win.__mrQA&&typeof win.__mrQA.nextBriefAt==='function'),'__mrQA.nextBriefAt 노출 없음(?qa=1 점검 훅)');
     var nb=win.__mrQA.nextBriefAt;
@@ -1176,7 +1176,7 @@ async function run(){
       if(got!==c[3]) badCase+=(badCase?' · ':'')+c[0]+'→'+got+'(기대 '+c[3]+')';
     });
     need(!badCase,'다음 브리핑 요일 모델 불일치 — '+badCase);
-    rec('pass','v16 요일 모델 · 미국 월~토 07:00 · 국내 평일 16:00 ('+bcases.length+'케이스)');
+    rec('pass','v17 요일 모델 · 미국 월~토 07:00 · 국내 평일 16:00 ('+bcases.length+'케이스)');
   }catch(e){ rec('fail','v9 다음 정기 브리핑',e.message); }
 
 
