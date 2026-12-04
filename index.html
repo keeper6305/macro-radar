@@ -3231,7 +3231,7 @@ function cryptoBottomHTML(mode){
     if(e){
       h+='<div class="msec"><h4>ETH · 보유분 점검</h4><div class="cblv">';
       var ratio=(eth&&btc)?(eth/btc):null;
-      h+='<div class="cbrow"><span>ETH/BTC 비율<i>Bitfinex 확인선 0.0298 · 12/04 0.0305</i></span><b>'+
+      h+='<div class="cbrow"><span>ETH/BTC 비율<i>Bitfinex 확인선 0.0298 · 12/05 0.0312</i></span><b>'+
         (ratio?ratio.toFixed(4):'–')+(ratio?' <em class="cbpct">'+sgn((ratio/0.0298-1)*100,1)+'</em>':'')+'</b></div>';
       h+=(e.rows||[]).filter(function(r){return r.label.indexOf('ETH/BTC')<0;}).map(function(r){
         var d=(r.v&&eth)?cbPct(eth,r.v):'';
