@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="투자 레이더">
-<link rel="manifest" href="./manifest.json?v=17.0">
+<link rel="manifest" href="./manifest.json?v=18.0">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="icon" href="./favicon-32.png" sizes="32x32">
@@ -88,11 +88,12 @@ main{max-width:760px;margin:0 auto;padding:12px 14px 96px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
 .card.tap{cursor:pointer}
 .card.tap:active{background:var(--card2)}
-.ch{display:flex;align-items:flex-start;gap:8px}
+.ch{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;min-width:0}
 .ch .ic{font-size:15px;line-height:1.15;flex:none;margin-top:1px}
 .ch .nm{flex:1;min-width:0;font-size:13.5px;font-weight:700;letter-spacing:-.02em}
 .ch .sub{font-size:10.5px;color:var(--mu);font-weight:500;margin-top:1px}
-.badge{flex:none;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1.4}
+.badge{flex:0 1 auto;min-width:0;max-width:100%;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid;
+  white-space:normal;overflow-wrap:anywhere;word-break:keep-all;line-height:1.4;text-align:left}
 .b-red{color:var(--bad-tx);border-color:rgba(var(--badRGB),.4);background:rgba(var(--badRGB),.13)}
 .b-amber{color:var(--warn-tx);border-color:rgba(var(--warnRGB),.4);background:rgba(var(--warnRGB),.13)}
 .b-green{color:var(--good-tx);border-color:rgba(var(--goodRGB),.4);background:rgba(var(--goodRGB),.13)}
@@ -100,7 +101,8 @@ main{max-width:760px;margin:0 auto;padding:12px 14px 96px}
 
 .val{display:flex;align-items:baseline;gap:8px;margin-top:8px;flex-wrap:wrap}
 .val b{font-size:25px;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.1}
-.delta{font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.delta{font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;font-variant-numeric:tabular-nums;
+  min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;line-height:1.4}
 .d-up{color:var(--up);background:rgba(var(--upRGB),.12)}
 .d-down{color:var(--down);background:rgba(var(--downRGB),.12)}
 .d-flat{color:var(--mu);background:var(--card2)}
@@ -250,11 +252,12 @@ details.ans[open] summary:before{content:"▾ "}
 .rules li{margin-bottom:4px}
 
 /* assets */
-.ah{display:flex;gap:10px;align-items:flex-start}
+.ah{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;min-width:0}
+.ah>div{min-width:0}
 .anm{font-size:14px;font-weight:800;letter-spacing:-.03em}
 .acode{font-size:10px;color:var(--mu);font-weight:600;margin-left:4px;letter-spacing:0}
 .aqty{font-size:10.5px;color:var(--mu);margin-top:1px}
-.apx{text-align:right;flex:none}
+.apx{text-align:right;flex:0 1 auto;min-width:0;max-width:100%}
 .apx b{display:block;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .apx .delta{display:inline-block;margin-top:3px}
 .abar{position:relative;height:26px;margin-top:14px}
@@ -551,9 +554,9 @@ details.study[open] .chv{transform:rotate(90deg)}
 .cosum{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
 @media (max-width:399px){ .cosum{grid-template-columns:1fr} }
 .toolrow .btn,.toolrow .filebtn{white-space:nowrap}
-.cosum .coln{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;min-width:0}
-.cosum .cn2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx2)}
-.cosum .cv2{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cosum .coln{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;min-width:0;flex-wrap:wrap;align-items:baseline;row-gap:2px}
+.cosum .cn2{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx2)}
+.cosum .cv2{font-variant-numeric:tabular-nums;min-width:0;max-width:100%;flex:0 1 auto;text-align:right;white-space:normal;overflow-wrap:anywhere}
 .tagx{font-size:8.5px;font-weight:700;color:var(--accent2);border:1px solid rgba(var(--accRGB),.35);
   background:var(--accentbg);padding:1px 5px;border-radius:5px;margin-left:5px;vertical-align:2px}
 .srcs{list-style:none;margin:4px 0 0;padding:0}
@@ -1002,6 +1005,30 @@ details.study.s2[open]{opacity:1}
 @media (max-width:359px){ .perftbl .pr{grid-template-columns:40px 1fr 1fr 1.1fr;font-size:10px;padding:6px 7px} }
 @media (max-width:389px){ .scycle .em{display:none} }
 @media (max-width:359px){ .pmleg{grid-template-columns:1fr} .qt-grade .btn{font-size:10.5px} .simin{grid-template-columns:1fr} .mfsum .mft{font-size:9px} }
+
+/* ===== v18 (2026-12-17): 모바일 레이아웃 안전망 =====
+   모바일 크롬은 내용이 뷰포트보다 넓으면 레이아웃 뷰포트를 넓혀(innerWidth 1229 등)
+   화면이 "데스크톱 축소판"처럼 보인다. 그래서 어떤 데이터 문구가 들어와도
+   가로로 새지 않도록 flex/grid 자식의 최소 폭을 풀고 줄바꿈을 허용한다. */
+main,.hd,.hdrow,.tabs,.msheet,.modal,.card,.val,.mval,.rh,.row,.ch,.ah,.apx,.cosum,.coln{min-width:0}
+main *{min-width:0}
+img,svg,canvas,video{max-width:100%}
+.card,.msheet,.cosum,.coln,.kv div,.aleg div,.foot{overflow-wrap:anywhere}
+.rh,.val,.mval,.ah,.mhd{align-items:flex-start}
+.rh .rv,.apx b,.val b,.mval b{flex:none}
+@media (max-width:430px){
+  .badge{font-size:9.5px;padding:2.5px 7px}
+  .ch{gap:6px}
+  .val b{word-break:keep-all}
+}
+/* 카드 머리: 좁은 화면에서는 아이콘+제목이 한 줄, 긴 신호 배지는 자기 줄에 전체 폭으로.
+   (배지가 제목 칸을 밀어내 제목·부제가 한 글자씩 쌓이던 문제) */
+@media (max-width:600px){
+  .ch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;align-items:start;flex-wrap:nowrap}
+  .ch>.ic{grid-column:1;grid-row:1}
+  .ch>.nm{grid-column:2;grid-row:1;flex:none}
+  .ch>.badge,.ch>.tag{grid-column:1/-1;grid-row:2;justify-self:start;max-width:100%;white-space:normal}
+}
 </style>
 <script>window.__errs=[];window.addEventListener('error',function(e){window.__errs.push(String((e&&e.message)||'error'))});window.addEventListener('unhandledrejection',function(e){window.__errs.push('promise:'+String((e&&e.reason&&e.reason.message)||(e&&e.reason)||'rejection'))});</script>
 </head>
@@ -4927,7 +4954,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
   if(!QA&&'serviceWorker' in navigator){
     window.addEventListener('load',function(){
-      navigator.serviceWorker.register('./sw.js?v=17.0').then(function(reg){
+      navigator.serviceWorker.register('./sw.js?v=18.0').then(function(reg){
         document.addEventListener('visibilitychange',function(){
           if(document.visibilityState==='visible'){ reg.update().catch(function(){}); }
         });
