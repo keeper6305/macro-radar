@@ -3673,7 +3673,7 @@ function sigRow(a,max){
 
 function assetCard(x){
   var val=(typeof x.barValue==='number')?x.barValue:x.price;
-  var h='<article class="card tap" data-asset="'+esc(x.id)+'" tabindex="0" role="button"><div class="ah"><div style="min-width:0;flex:1">'+
+  var h='<article class="card tap" data-asset="'+esc(x.id)+'" tabindex="0" role="button"><div class="ah"><div style="min-width:120px;flex:1 1 120px">'+
     '<div class="anm">'+esc(x.name)+(x.custom?'<span class="tagx">내 종목</span>':'')+'<span class="acode">'+esc(x.code||'')+(x.market?' · '+esc(x.market):'')+'</span></div>'+
     '<div class="aqty">'+esc(x.qty||'')+(x.verdict?'<span class="chip '+verdictCls(x.verdict)+'" style="margin-left:5px;vertical-align:1px">판정 · '+esc(x.verdict)+'</span>':'')+'</div></div>'+
     '<div class="apx"><b>'+esc(x.display||'')+'</b>'+
