@@ -10,9 +10,10 @@
  *    앱 껍데기 캐시가 그 문서로 덮어써진다. 앱 셸 주소일 때만 그 키를 쓰고, 나머지는 URL별로 저장한다.
  *  - ?qa=1 점검 모드는 서비스워커가 개입하지 않는다(항상 네트워크).
  */
-var CACHE = 'macro-radar-v18.1';
+var CACHE = 'macro-radar-v19';
 var PRECACHE = [
   './', './index.html', './manifest.json', './data/market_state.json',
+  './data/macro_series.json', './data/econ_calendar.json',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './apple-touch-icon.png', './favicon-32.png', './favicon-16.png', './favicon.svg'
 ];
@@ -23,7 +24,7 @@ function isShell(url) {
 }
 function isRefreshable(url) {
   var p = url.pathname;
-  return p.endsWith('/data/market_state.json');
+  return p.endsWith('/data/market_state.json') || p.endsWith('/data/macro_series.json') || p.endsWith('/data/econ_calendar.json');
 }
 function offlineResponse() {
   return new Response('오프라인 상태입니다. 연결 후 다시 열어 주세요.', {
